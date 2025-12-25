@@ -2,9 +2,9 @@
 
 ## Credentials
 - iCloud: lukasweichselbaum@icloud.com
-- iCloud app password: gkwa-rrqk-vymu-deel
+- iCloud app password: ejjc-vqjv-eqkf-gqje
 - Gmail: lukas@lukasweichselbaum.com
-- Gmail app password: **NEED TO GENERATE** → https://myaccount.google.com/apppasswords
+- Gmail app password: ctzd pwyh maox lffy
 
 ## Dry-Run Results (Completed ✓)
 
