@@ -2,9 +2,8 @@
 
 ## Credentials
 - iCloud: lukasweichselbaum@icloud.com
-- iCloud app password: ejjc-vqjv-eqkf-gqje
 - Gmail: lukas@lukasweichselbaum.com
-- Gmail app password: ctzd pwyh maox lffy
+- Passwords: stored locally in `.env` (not committed)
 
 ## Dry-Run Results (Completed ✓)
 
