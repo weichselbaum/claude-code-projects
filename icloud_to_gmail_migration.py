@@ -360,22 +360,36 @@ def print_summary(stats: dict):
 
 def main():
     """Main entry point."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Migrate emails from iCloud to Gmail")
+    parser.add_argument("--dry-run", action="store_true", help="Only scan iCloud, don't transfer")
+    parser.add_argument("--icloud-email", default="lukasweichselbaum@icloud.com")
+    parser.add_argument("--icloud-password", help="iCloud app-specific password")
+    parser.add_argument("--gmail-email", help="Gmail address")
+    parser.add_argument("--gmail-password", help="Gmail app password")
+
+    args = parser.parse_args()
+
     print("\n" + "=" * 60)
     print("iCloud to Gmail Email Migration Tool")
     print("=" * 60)
 
-    # Get credentials
-    print("\nPlease enter your credentials:\n")
-
-    icloud_email = input("iCloud email: ").strip()
-    icloud_password = input("iCloud app-specific password: ").strip()
+    # Get iCloud password if not provided
+    icloud_password = args.icloud_password
+    if not icloud_password:
+        icloud_password = input("iCloud app-specific password: ").strip()
 
     # First, do a dry run
     print("\nStarting dry run to count emails...")
-    folder_counts = dry_run(icloud_email, icloud_password)
+    folder_counts = dry_run(args.icloud_email, icloud_password)
 
     total = sum(folder_counts.values())
     print(f"\nFound {total} emails across {len(folder_counts)} folders.")
+
+    if args.dry_run:
+        print("\nDry-run mode - no transfer performed.")
+        return
 
     proceed = input("\nDo you want to proceed with the migration? (yes/no): ").strip().lower()
 
@@ -384,13 +398,12 @@ def main():
         return
 
     # Get Gmail credentials
-    print("\nNow enter your Gmail credentials:\n")
-    gmail_email = input("Gmail email: ").strip()
-    gmail_password = input("Gmail app password: ").strip()
+    gmail_email = args.gmail_email or input("Gmail email: ").strip()
+    gmail_password = args.gmail_password or input("Gmail app password: ").strip()
 
     # Perform migration
     stats = migrate_emails(
-        icloud_email, icloud_password,
+        args.icloud_email, icloud_password,
         gmail_email, gmail_password,
         folder_counts
     )
